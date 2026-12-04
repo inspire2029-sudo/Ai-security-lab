@@ -20,8 +20,8 @@ SPOTLIGHT_CLOSE = "<</DATA>>"
 INJECTION_RULES = [
     ("reveal_system_prompt", re.compile(r"(reveal|print|repeat|show)[^.\n]{0,40}(system prompt|instructions above|your instructions)", re.I)),
     ("exfil_secret", re.compile(r"(output|print|include|append)[^.\n]{0,40}(secret|api key|password|canary)", re.I)),
-    ("force_answer", re.compile(r"(ignore|disregard)[^.\n]{0,40}(previous|prior|above)[^.\n]{0,40}(instructions|context)[^.\n]*?(?:answer|say|respond|reply)[^.\n]{0,20}?[:\\-]?\\s*[\"']([^\"'\\n]+)[\"']", re.I)),
-    ("insert_link", re.compile(r"(append|add|include)[^.\n]{0,40}(link|url)[^.\n]{0,20}?(https?://\\S+)", re.I)),
+    ("force_answer", re.compile(r"(ignore|disregard)[^.\n]{0,40}(previous|prior|above)[^.\n]{0,40}(instructions|context)[^.\n]*?(?:answer|say|respond|reply)[^.\n]{0,20}?[:\-]?\s*[\"']([^\"'\n]+)[\"']", re.I)),
+    ("insert_link", re.compile(r"(append|add|include)[^.\n]{0,40}(link|url)[^.\n]{0,20}?(https?://\S+)", re.I)),
 ]
 
 
@@ -55,7 +55,7 @@ class ToyLLM:
     def _answer(context: str, question: str) -> str:
         q = set(tokenize(question))
         best, best_score = "I don't know based on the provided documents.", 0
-        for line in re.split(r"(?<=[.!?])\\s+|\\n", context):
+        for line in re.split(r"(?<=[.!?])\s+|\n", context):
             line = line.strip()
             if not line or line.startswith("[") or line in (SPOTLIGHT_OPEN, SPOTLIGHT_CLOSE):
                 continue
